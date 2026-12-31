@@ -1,85 +1,83 @@
-"use client"
-import Image from 'next/image'
-import SocialIcons  from './SocialIcons'
-import PageLinks from './PageLinks'
-import Link from 'next/link'
-import { motion } from 'framer-motion'
-import { BiSolidJoystick } from 'react-icons/bi'
+import Link from "next/link";
+import SocialIcons from "./SocialIcons";
+import { getAllCategories } from "../data/articles";
+
+const categories = getAllCategories();
+
+const PUBLICATION_LINKS = [
+  { href: "/", label: "Home" },
+  { href: "/category", label: "All Stories" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+  { href: "/#newsletter", label: "Newsletter" },
+];
 
 export default function Footer() {
   return (
-   <footer className='lg:h-[100vh] sm:h-auto bg-[#162739]  mt-14 leading-6 gap-8'>
-    <div className=' lg:flex sm:block gap-x-16 px-12'>
+    <footer className="border-t border-hairline bg-surface">
+      <div className="mx-auto max-w-editorial px-6 py-16 lg:px-10 lg:py-20">
+        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-12">
+          {/* Brand Column */}
+          <div className="sm:col-span-2 lg:col-span-5">
+            <Link
+              href="/"
+              className="font-display text-2xl font-semibold tracking-tight text-ink transition-colors hover:text-accent dark:hover:text-violet-400"
+            >
+              TechGamer Nexus
+            </Link>
+            <p className="mt-3 max-w-[40ch] text-[15px] leading-relaxed text-ink-muted">
+              Where tech meets play. Independent reporting on competitive gaming, mobile
+              hardware, consumer devices, cybersecurity, and digital culture.
+            </p>
+            <div className="mt-6">
+              <SocialIcons />
+            </div>
+          </div>
 
-    
-    <div className=" flex-col md:gap-y-6">
-    
-    <Link className="" href="/">
-      <div className='flex'>
-    <BiSolidJoystick className='text-4xl' />
-      <span className='md:flex hidden'>TechGamer Nexus</span>
-      <motion.span
-       initial={{opacity: 0, x:10 }}
-       animate={{ opacity: 1, x:0 }}
-       exit={{ opacity: 0, x:10 }}
-       transition={{ duration: 0.3 }}
-       className=' md:hidden flex cursor-pointer'>TGN</motion.span>
-      </div>
-      </Link>
-        <p className='font-bold mb-5'>Where  Tech Meets Play</p>
-        <SocialIcons />
-    </div>
-    
-    
-    <div className=' items-center object-center'>
-        <div className='md:flex mt-5  justify-start items-start gap-48 text-2xl'>
- 
-  <div className='capitalize sm:block md:block items-center object-center leading-loose mb-5'>
-    <h2 className=' text-4xl'>Pages</h2>
-    
-      <div className='block'>
-        <PageLinks href="" title="Home" link='/'/>
-        <PageLinks title="Contact" link='/contact'/>
-        <PageLinks title="Blog" link='/category'/>
-        <PageLinks title="About Us" link='/about'/>
-        {/* <PageLinks title="Subscribe" link='/contact'/>
-        <PageLinks title="Privacy Policy" link='/'/> */}
-      </div>
-    </div>
+          {/* Sections Column */}
+          <div className="lg:col-span-4">
+            <h2 className="font-sans text-xs font-semibold tracking-wide text-ink">
+              Sections
+            </h2>
+            <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm text-ink-muted">
+              {categories.slice(0, 8).map((cat) => (
+                <li key={cat.slug}>
+                  <Link
+                    href={`/category/${cat.slug}`}
+                    className="transition-colors hover:text-accent dark:hover:text-violet-400"
+                  >
+                    {cat.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-{/* <div className='capitalize block'>
-  <h2>Trending</h2>
-  <ol>
-      <PageLinks title="Esport" link='/'/>
-      <PageLinks  title="Upcoming Games" link='/'/>
-      <PageLinks  link='/'/>
-      <PageLinks  link='/'/>
-      <PageLinks  link='/'/>
-      <PageLinks link='/'/>
-      </ol>
-      
-  </div>  */}
-
-<div className='capitalize block pb-2 leading-loose'>
-  <h2 className='text-4xl'>Follow</h2>
-      <div className=' md:block'>
-        <PageLinks title="Twitter" link='https://twitter.com/Algebra905'/>
-        <PageLinks title="GitHub" link='https://github.com/Ogojoshua905'/>
-        <PageLinks title="LinkedIn" link='https://www.linkedin.com/in/ogo-joshua-9572832a4/'/>
-        <PageLinks title="Instagram" link='https://www.instagram.com/officialalgebra905/'/>
-        {/* <PageLinks title="Facebook" link='/'/>
-        <PageLinks link='/'/> */}
-      </div>
-    
-  </div>      
+          {/* Publication Column */}
+          <div className="lg:col-span-3">
+            <h2 className="font-sans text-xs font-semibold tracking-wide text-ink">
+              Publication
+            </h2>
+            <ul className="mt-4 space-y-2.5 text-sm text-ink-muted">
+              {PUBLICATION_LINKS.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="transition-colors hover:text-accent dark:hover:text-violet-400"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
 
-    </div>
-
-      </div>
-        <div className='w-full pt-96 p-4 text-center'>
-        <h2 className='object-center p-4 border-2 bottom-96 border-gray-400'>Copyright &copy; 2024 TGN | Designed by ByteProwler - Powered by Alcatraz</h2>
+        <div className="mt-14 flex flex-col gap-3 border-t border-hairline pt-8 text-xs text-ink-subtle sm:flex-row sm:items-center sm:justify-between">
+          <p>&copy; 2024–2026 TechGamer Nexus (TGN). All rights reserved.</p>
+          <p>Designed by ByteProwler · Editorial edition</p>
         </div>
-   </footer>
-  )
+      </div>
+    </footer>
+  );
 }

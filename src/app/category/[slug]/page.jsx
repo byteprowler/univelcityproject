@@ -1,39 +1,82 @@
-"use client"
-import { articles } from "@/app/page"
-import Link from "next/link"
-import Image from "next/image"
+import Link from "next/link";
+import { FiArrowLeft } from "react-icons/fi";
+import ArticleCard from "@/app/comps/ArticleCard";
+import EditorialImage from "@/app/comps/EditorialImage";
+import NewsletterSection from "@/app/comps/NewsletterSection";
+import BlogCat from "../BlogCat";
+import {
+  articles,
+  formatCategoryLabel,
+  getCategoryImage,
+} from "@/app/data/articles";
 
+export default function CategorySlugPage({ params }) {
+  const slug = params.slug;
+  const label = formatCategoryLabel(slug);
+  const filteredCat = articles.filter((article) => article.category === slug);
 
-export default function CategorySlug({params}) {
-    const filteredCat = articles.filter(article => article.category ==
-         params.slug) 
   return (
     <div>
-      <div>
-        <h1 className=" text-center text-5xl my-4">{params.slug}</h1>
-
-        <div>
-          <Image className="sm:w-auto object-center sm:h-auto md:w-[170vh] sm:ml-0 lg:ml-9 md:ml-0 md:h-[70vh] lg:bg-cover md:pl-12 md:mx-auto py-12" src="https://images.pexels.com/photos/1591056/pexels-photo-1591056.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" height="500" width="400" alt="Blog"/>
-        </div>
-      </div>
-
-
-    <div className="grid md:grid-cols-2 my-5 lg:grid-cols-3 sm:grid-cols-1 gap-5  mx-12">
-    {filteredCat.map(article => (
-      <div key={article.id} className="border border-black leading-loose dark:border-white hover:duration-700 hover:ease-out hover:bg-gradient-to-tr from-red-500 via-pink-600 to-pink-400 rounded-md">
-        <Link href={`/blog/${article.title.split(' ').join('-')}`} title={article.title}>
-          <section className={`bg-cover h-52 my-4 border-black mx-8`} style={{backgroundImage: `url(/media/${article.category}.jpg)`}}>
-
-            <div className=" text-center">
-          <h2 className=" h-auto w-28 text-center rounded-md text-white bg-black hover:bg-violet-500  font-bold">{article.category}</h2>
-            </div>
-          </section>
-          <span className=" text-center items-center text-xl px-8">{article.title}</span>
-          <p className="  text-center px-6">{article.introduction}</p>
+      <section className="mx-auto max-w-editorial px-6 py-12 lg:px-10 lg:py-16">
+        <Link
+          href="/category"
+          className="mb-8 inline-flex items-center gap-1.5 text-xs font-medium text-ink-subtle transition-colors hover:text-ink"
+        >
+          <FiArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>All stories</span>
         </Link>
-      </div>
-    ))}
-  </div>
+
+        <div className="grid items-center gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <p className="text-xs font-semibold tracking-wide text-accent dark:text-violet-400">
+              Section
+            </p>
+            <h1 className="mt-2 font-display text-4xl font-medium tracking-tight text-ink sm:text-5xl">
+              {label}
+            </h1>
+            <p className="mt-3 max-w-[50ch] text-[15px] leading-relaxed text-ink-muted">
+              {filteredCat.length}{" "}
+              {filteredCat.length === 1 ? "published story" : "published stories"} in{" "}
+              {label}. Curated reporting and analysis from the TechGamer Nexus editorial
+              desk.
+            </p>
+          </div>
+          <div className="lg:col-span-6">
+            <EditorialImage
+              src={getCategoryImage(slug)}
+              alt={label}
+              fallbackLabel={label}
+              aspectClass="aspect-[16/9]"
+              className="rounded-sm"
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              priority
+            />
+          </div>
+        </div>
+
+        <div className="mt-10 border-t border-hairline pt-6">
+          <BlogCat activeSlug={slug} />
+        </div>
+
+        {filteredCat.length === 0 ? (
+          <div className="my-14 border border-hairline bg-surface px-6 py-14 text-center">
+            <h2 className="font-display text-2xl font-medium text-ink">
+              No stories in this section yet
+            </h2>
+            <p className="mt-2 text-sm text-ink-muted">
+              Explore another category above or browse all published articles.
+            </p>
+          </div>
+        ) : (
+          <div className="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+            {filteredCat.map((article) => (
+              <ArticleCard key={article.id} article={article} />
+            ))}
+          </div>
+        )}
+      </section>
+
+      <NewsletterSection />
     </div>
-  )
+  );
 }

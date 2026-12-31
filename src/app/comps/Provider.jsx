@@ -1,10 +1,17 @@
-"use client"
-import { ThemeProvider } from "next-themes"
+"use client";
 
-export default function Provider({children}) {
+import { ThemeProvider } from "next-themes";
+import { MotionConfig } from "framer-motion";
+
+export default function Provider({ children }) {
   return (
-    <ThemeProvider attribute="class" defaultTheme="system" enableSystem> 
-    {children}
+    <ThemeProvider
+      attribute="class"
+      defaultTheme="dark"
+      enableSystem
+      disableTransitionOnChange
+    >
+      <MotionConfig reducedMotion="user">{children}</MotionConfig>
     </ThemeProvider>
-  )
+  );
 }

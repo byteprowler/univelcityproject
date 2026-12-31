@@ -1,59 +1,103 @@
-"use client"
-import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { articles } from "@/app/page";
+import { FiArrowLeft } from "react-icons/fi";
+import ArticleCard from "@/app/comps/ArticleCard";
+import AuthorAvatar from "@/app/comps/AuthorAvatar";
+import NewsletterSection from "@/app/comps/NewsletterSection";
+import {
+  articles,
+  formatAuthorName,
+  getAllAuthors,
+  getAuthorSlug,
+} from "@/app/data/articles";
 
-export default function AuthorSection({params}) {
-    const authPost = articles.find(auth => auth.author.split(' ').join('-') === params.id);
+export default function AuthorProfilePage({ params }) {
+  const decodedId = (() => {
+    try {
+      return decodeURIComponent(params.id || "");
+    } catch {
+      return params.id || "";
+    }
+  })();
 
-    // Check if blogpost exists before filtering relatedBlog
-    const fromAuth = authPost ? articles.filter(authors => (
-        authors.author === authPost.author && authors.title
-    )) : [];
+  const authorRecord = getAllAuthors().find(
+    (entry) => getAuthorSlug(entry.author) === decodedId
+  );
+
+  if (!authorRecord) {
+    return (
+      <section className="mx-auto flex min-h-[60vh] max-w-editorial flex-col items-center justify-center px-6 py-24 text-center lg:px-10">
+        <p className="text-xs font-semibold text-accent dark:text-violet-400">
+          Contributor unavailable
+        </p>
+        <h1 className="mt-3 font-display text-4xl font-medium tracking-tight text-ink">
+          Author profile not found
+        </h1>
+        <Link
+          href="/about"
+          className="mt-8 inline-flex h-11 items-center gap-2 rounded-sm bg-accent px-6 text-sm font-semibold text-white transition-colors hover:bg-accent-hover dark:bg-violet-600 dark:hover:bg-violet-500"
+        >
+          <FiArrowLeft className="h-4 w-4" aria-hidden="true" />
+          <span>Meet all contributors</span>
+        </Link>
+      </section>
+    );
+  }
+
+  const authorStories = articles.filter(
+    (article) => article.author === authorRecord.author
+  );
+  const authorName = formatAuthorName(authorRecord.author);
+
   return (
-    <div className=" pl-10">
+    <div>
+      <section className="mx-auto max-w-editorial px-6 py-12 lg:px-10 lg:py-16">
+        <Link
+          href="/about"
+          className="mb-10 inline-flex items-center gap-1.5 text-xs font-medium text-ink-subtle transition-colors hover:text-ink"
+        >
+          <FiArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>Contributors</span>
+        </Link>
 
-            {authPost && (
-                
-            <div>
-
-                <motion.h2
-                initial={{opacity: 0, x: 10}}
-                animate={{opacity:1, x:0}}
-                exit={{opacity: 0, x:10 }}
-                transition={{duration: 1}}
-                className="text-6xl py-12 text-center">{authPost.author}</motion.h2>
-
-                <Image className="sm:w-full sm:h-auto md:w-auto ml-9 md:h-[70vh] bg-cover md:px-12 md:mx-auto py-9" src={`/media/${authPost.author}.jpg`} alt={authPost.author} width="500" height="500" />
-            
-                </div>
-
+        <header className="grid items-start gap-8 border-b border-hairline pb-14 md:grid-cols-[auto_1fr] md:gap-12">
+          <AuthorAvatar author={authorRecord.author} size="xl" />
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold tracking-wide text-accent dark:text-violet-400">
+              {authorRecord.spec}
+            </p>
+            <h1 className="mt-2 font-display text-4xl font-medium tracking-tight text-ink sm:text-5xl">
+              {authorName}
+            </h1>
+            {(authorRecord.bio || authorRecord.intro) && (
+              <p className="mt-4 text-[16px] leading-relaxed text-ink-muted">
+                {authorRecord.bio || authorRecord.intro}
+              </p>
             )}
-            {authPost && (
-                <div>
-                <p className=" text-center px-28">{authPost.authdescription}</p>
-                </div>
+            {authorRecord.quote && (
+              <blockquote className="mt-6 border-t border-hairline pt-5 font-display text-lg italic text-ink">
+                &ldquo;{authorRecord.quote}&rdquo;
+              </blockquote>
             )}
-            {authPost && (
-                <section className="h-auto py-8">
-                    <h2 className="text-3xl py-6 uppercase">Blogs By Author:</h2>
-                    <div className="grid md:grid-cols-2 lg:grid-cols-3 sm:grid-cols-1 gap-5  mx-12">
-                        {fromAuth.map(authors => (
-                            <Link className="border border-black leading-loose py-11 dark:border-white hover:duration-700 hover:ease-out hover:bg-purple-500 rounded-md" key={authors.id} href={`/blog/${authors.title.split(' ').join('-')}`} title={authors.title}>
-                                <section className={`bg-cover h-52 my-4 border-black mx-8`} style={{ backgroundImage: `url(/media/${authors.category}.jpg)` }}>
-                                
-                                {/* Content */}
-                                <h2 className=" h-auto w-28 text-center rounded-md bg-black hover:bg-violet-500  font-bold">{authors.category}</h2>
-                                </section>
+            <p className="mt-5 text-xs tabular-nums text-ink-subtle">
+              {authorStories.length}{" "}
+              {authorStories.length === 1 ? "published story" : "published stories"}
+            </p>
+          </div>
+        </header>
 
-                                    <h2 className=" text-center items-center font-bold text-xl px-8">{authors.title}</h2>
-                                    <p className="text-center px-6">{authors.introduction}</p>
-                            </Link>
-                        ))}
-                    </div>
-                </section>
-            )}
+        <div className="mt-14">
+          <h2 className="font-display text-2xl font-medium tracking-tight text-ink sm:text-3xl">
+            Stories by {authorName}
+          </h2>
+          <div className="mt-8 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+            {authorStories.map((article) => (
+              <ArticleCard key={article.id} article={article} />
+            ))}
+          </div>
         </div>
-  )
+      </section>
+
+      <NewsletterSection />
+    </div>
+  );
 }

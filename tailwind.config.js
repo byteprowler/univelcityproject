@@ -5,40 +5,36 @@ module.exports = {
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
   ],
+  darkMode: "class",
   theme: {
     extend: {
-        colors: {
-            primary: "rgb(145, 71, 255)",
-            "primary-content": "rgb(255, 255, 255)",
-            "primary-dark": "rgb(115, 20, 255)",
-            "primary-light": "rgb(175, 122, 255)",
-
-            secondary: "rgb(255, 71, 89)",
-            "secondary-content": "rgb(71, 0, 7)",
-            "secondary-dark": "rgb(255, 20, 43)",
-            "secondary-light": "rgb(255, 122, 135)",
-
-            background: "rgb(25, 25, 26)",
-            foreground: "rgb(38, 37, 39)",
-            border: "rgb(63, 62, 65)",
-
-            copy: "rgb(251, 251, 251)",
-            "copy-light": "rgb(217, 216, 218)",
-            "copy-lighter": "rgb(165, 164, 168)",
-
-            success: "rgb(71, 255, 71)",
-            warning: "rgb(255, 255, 71)",
-            error: "rgb(255, 71, 71)",
-
-            "success-content": "rgb(0, 71, 0)",
-            "warning-content": "rgb(71, 71, 0)",
-            "error-content": "rgb(255, 255, 255)"
+      fontFamily: {
+        display: ["var(--font-display)", "Georgia", "serif"],
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+      },
+      colors: {
+        accent: {
+          DEFAULT: "#6D28D9",
+          hover: "#5B21B6",
+          light: "#8B5CF6",
+          muted: "rgba(109, 40, 217, 0.08)",
         },
-        backgroundImage: {
-          light: 'url("/bg-light.jpg")',
-        },
-    }
-},
+        canvas: "var(--canvas)",
+        surface: "var(--surface)",
+        "surface-elevated": "var(--surface-elevated)",
+        ink: "var(--ink)",
+        "ink-muted": "var(--ink-muted)",
+        "ink-subtle": "var(--ink-subtle)",
+        hairline: "var(--hairline)",
+      },
+      backgroundImage: {
+        light: 'url("/media/bg-light.jpg")',
+      },
+      maxWidth: {
+        prose: "68ch",
+        editorial: "82rem",
+      },
+    },
+  },
   plugins: [],
-  darkMode:  "class",
 };

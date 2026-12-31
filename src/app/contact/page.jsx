@@ -1,85 +1,92 @@
-"use client"
-
-import { MdAddLocationAlt } from "react-icons/md";
-import { AnimatePresence, delay, motion, useAnimation } from "framer-motion";
-import { useEffect, useRef } from "react";
-import Image from "next/image";
 import Link from "next/link";
+import { FiMail, FiMapPin, FiPhone } from "react-icons/fi";
 import ContactForm from "../comps/ContactForm";
-import { FaPhoneAlt } from "react-icons/fa";
-import { FaEnvelope } from "react-icons/fa";
+import EditorialImage from "../comps/EditorialImage";
+import SocialIcons from "../comps/SocialIcons";
 
-
-const fadeInVariants = {
-  initial:{
-    opacity: 0,
-    y: 100,
-  },
-
-  animate:  {
-    opacity: 1,
-    y: 0,
-    transition:{
-      delay: 0.05
-    }
-  },
+export const metadata = {
+  title: "Contact — TechGamer Nexus",
+  description:
+    "Reach the TechGamer Nexus editorial team for pitches, feedback, and partnerships.",
 };
 
-
-export default function page() {
-    const controls = useAnimation();
-    const containerRef = useRef(null);
-
-    useEffect(() => {
-        controls.start("visible");
-    }, [controls]);
-    
-
+export default function ContactPage() {
   return (
-    <AnimatePresence>
-      <motion.div
-        variants={fadeInVariants}
-        initial="initial"
-        whileInView="animate"
-      >
-      
-        <motion.h1
-        className="justify-center text-center mt-7 text-7xl">Elevate Your Digital Journey: Explore with Us Today</motion.h1>
+    <div className="mx-auto max-w-editorial px-6 py-14 lg:px-10 lg:py-20">
+      <header className="max-w-2xl">
+        <p className="text-xs font-semibold tracking-wide text-accent dark:text-violet-400">
+          Contact
+        </p>
+        <h1 className="mt-2 font-display text-4xl font-medium tracking-tight text-ink sm:text-5xl">
+          Start a conversation with TGN
+        </h1>
+        <p className="mt-4 text-[16px] leading-relaxed text-ink-muted">
+          Whether you have a question about our reporting, want to pitch a story, or
+          are looking to partner with TechGamer Nexus, we&apos;d love to hear from you.
+        </p>
+      </header>
 
-        <section className="justify-center object-center items-center md:mt-6  md:ml-11 md:mr-11">
-            <Image className="ssm:w-auto object-center sm:h-auto md:w-[170vh] rounded-lg md:h-[70vh] sm:bg-contain lg:bg-cover md:px-12 md:mx-auto py-9" src="/media/chatting.jpg" height="300" width="1000" alt="People Discussing"/>
-        </section>
+      <div className="mt-12 grid items-start gap-12 lg:grid-cols-12">
+        <div className="space-y-8 lg:col-span-5">
+          <EditorialImage
+            src="/media/chatting.jpg"
+            alt="Editors discussing stories at TechGamer Nexus"
+            fallbackLabel="Editorial Desk"
+            aspectClass="aspect-[16/10]"
+            className="rounded-sm"
+            sizes="(max-width: 1024px) 100vw, 40vw"
+            priority
+          />
 
-        <section className="grid md:grid-cols-2 sm:grid-cols-1 mt-28 lg:px-28 md:px-14 md:mb-32">
-            <div className=" text-xl">
-                <h2 className=" sm:text-4xl md:text-8xl pb-12">Let&apos;s Get Connected!</h2>
-                <p className=" text-[20px] mb-14 md:leading-loose">Whether you have questions about our blog, categories, or authors,<br /> feel free to reach out using the form and other contact information <br /> provided on this page.</p>
-
-                <div className="mb-4 lg:block sm:flex text-4xl">
-
-                  <Link className="flex mb-10" href="mailto:joshuaexcellency@gmail.com.com">
-                    <FaEnvelope className="hover:text-white p-2 rounded-full border"/><span className=" font-medium hover:bg-purple-500">Email</span>
-                    </Link>
-                  
-
-                
-                <Link className="flex mb-10" href="tel:(+234) 9160310791"><FaPhoneAlt className="hover:text-white p-2 rounded-full border" />Phone</Link>
-                
-
-                
-                 <Link className="flex" href="https://maps.app.goo.gl/eEt7CQvc5nUmHULo7">
-                  <MdAddLocationAlt />Map
-                 </Link>
-                
-
+          <div className="space-y-5 border-t border-hairline pt-6 text-sm text-ink-muted">
+            <Link
+              href="mailto:joshuaexcellency@gmail.com"
+              className="flex items-start gap-3 transition-colors hover:text-accent dark:hover:text-violet-400"
+            >
+              <FiMail className="mt-0.5 h-4 w-4 shrink-0 text-ink-subtle" aria-hidden="true" />
+              <div>
+                <p className="font-medium text-ink">Email</p>
+                <p>joshuaexcellency@gmail.com</p>
               </div>
-                </div>
+            </Link>
 
-            <div className=" border-4 pl-12 border-black dark:border-white sm:leading-8 md:leading-[100px]">
-               <ContactForm />
-            </div>
-        </section>
-      </motion.div>
-    </AnimatePresence>
-  )
+            <Link
+              href="tel:+2349160310791"
+              className="flex items-start gap-3 transition-colors hover:text-accent dark:hover:text-violet-400"
+            >
+              <FiPhone className="mt-0.5 h-4 w-4 shrink-0 text-ink-subtle" aria-hidden="true" />
+              <div>
+                <p className="font-medium text-ink">Phone</p>
+                <p>+234 916 031 0791</p>
+              </div>
+            </Link>
+
+            <Link
+              href="https://maps.app.goo.gl/eEt7CQvc5nUmHULo7"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-start gap-3 transition-colors hover:text-accent dark:hover:text-violet-400"
+            >
+              <FiMapPin className="mt-0.5 h-4 w-4 shrink-0 text-ink-subtle" aria-hidden="true" />
+              <div>
+                <p className="font-medium text-ink">Location</p>
+                <p>Open directions map</p>
+              </div>
+            </Link>
+          </div>
+
+          <div className="border-t border-hairline pt-6">
+            <p className="mb-3 text-xs font-semibold tracking-wide text-ink-subtle">
+              Follow TGN
+            </p>
+            <SocialIcons />
+          </div>
+        </div>
+
+        <div className="border border-hairline bg-surface p-6 sm:p-10 lg:col-span-6 lg:col-start-7">
+          <ContactForm />
+        </div>
+      </div>
+    </div>
+  );
 }

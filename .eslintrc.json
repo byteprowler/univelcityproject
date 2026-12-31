@@ -1,5 +1,4 @@
 {
-  "no-schema": true,
   "extends": [
     "next/core-web-vitals",
     "next",
@@ -10,22 +9,3 @@
     "@next/next/no-page-custom-font": "off"
   }
 }
-
-// {
-//   "$schema": "http://json-schema.org/draft-07/schema#",
-//   "$id": "https://json.schemastore.org/eslintrc.json",
-//   "definitions": {
-//       "stringOrStringArray": {
-//           "oneOf": [
-//               {
-//                   "type": "string"
-//               },
-//               {
-//                   "type": "array",
-//                   "items": {
-//                       "type": "string"
-//                   }
-//               }
-//           ]
-//       },
-//     }}
